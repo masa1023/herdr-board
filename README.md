@@ -15,7 +15,7 @@ The second part is what makes it useful with many sessions. Each agent writes it
 
 - macOS (ports are read with `lsof`)
 - herdr 0.9.1 or later
-- Node.js 20 or later
+- A Rust toolchain (`cargo`), to build the plugin when it is installed or updated. [rustup](https://rustup.rs) or `mise use -g rust` both work
 - A [Nerd Font](https://www.nerdfonts.com/) in your terminal, for the column icons
 - Optional: `gh` (pull request column), `docker` (ports of compose services)
 
@@ -24,6 +24,8 @@ The second part is what makes it useful with many sessions. Each agent writes it
 ```sh
 herdr plugin install masa1023/herdr-board
 ```
+
+The install builds a single binary with `cargo build --release` (see `build.sh`); it takes well under a minute.
 
 Bind the popup to a key in `~/.config/herdr/config.toml`:
 
@@ -39,7 +41,7 @@ Put `herdr-board` on your `PATH` so agents can call it:
 
 ```sh
 root=$(herdr plugin list --json | jq -r '.. | objects | select(.plugin_id? == "masa.board") | .plugin_root')
-ln -sf "$root/cli.mjs" ~/.local/bin/herdr-board
+ln -sf "$root/target/release/herdr-board" ~/.local/bin/herdr-board
 ```
 
 The plugin directory can move when you run `herdr plugin update`. If `herdr-board` stops working after an update, run the two lines again.
@@ -113,6 +115,17 @@ One Markdown file per agent session in `~/.local/state/herdr-board/` (override w
 - `board.log` — the herdr commands the board ran and their errors
 
 Notes of sessions that no longer exist are deleted after 30 days without changes.
+
+## Development
+
+```sh
+cargo build --release   # what the install runs; `herdr plugin link .` does not build for you
+cargo test              # needs macOS: the board is run in a terminal made by script(1)
+```
+
+`herdr-board board` is the popup (`--once` prints one frame and exits) and `herdr-board open` is the action that opens it.
+
+The tests replay fixed scenarios (`tests/*-scenario.sh`) against stub `herdr`, `git`, `gh`, `lsof` and `docker` commands and compare the output with the transcripts in `tests/expected/`. Those were recorded from the original Node.js implementation, so the command's output, the file format and the screen stay what they were. When you change the behaviour on purpose, record the transcript again (the commands are at the top of `tests/scenarios.rs`) and review the diff.
 
 ## License
 

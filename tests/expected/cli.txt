@@ -1,0 +1,1270 @@
+## session
+$ herdr-board [show]
+  err| herdr-board: cannot determine the session; pass --session <id>
+  exit 1
+$ herdr-board
+  err| herdr-board: cannot determine the session; pass --session <id>
+  exit 1
+$ herdr-board [--session]
+  err| herdr-board: cannot determine the session; pass --session <id>
+  exit 1
+$ herdr-board [path]
+  out| <TMP>/notes/env-id.md
+  exit 0
+$ herdr-board [path] [--session] [flag-id]
+  out| <TMP>/notes/flag-id.md
+  exit 0
+$ herdr-board [--session] [flag-id] [path]
+  out| <TMP>/notes/flag-id.md
+  exit 0
+$ herdr-board [path]
+  err| herdr-board: cannot determine the session; pass --session <id>
+  exit 1
+$ herdr-board [path]
+  out| <TMP>/notes/from-pane.md
+  exit 0
+$ herdr-board [path]
+  err| herdr-board: cannot determine the session; pass --session <id>
+  exit 1
+$ herdr-board [path]
+  err| no such pane
+  err| herdr-board: cannot determine the session; pass --session <id>
+  exit 1
+$ herdr-board [path]
+  out| <TMP>/notes/from-pane.md
+  exit 0
+$ herdr-board [path]
+  out| <TMP>/notes/env-id.md
+  exit 0
+## usage
+$ herdr-board
+  out| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  out| 
+  out|   herdr-board show                              print the current notes with their numbers
+  out|   herdr-board goal add "<goal>"                 add a goal
+  out|   herdr-board goal hold <g> "<reason>"          put it on hold
+  out|   herdr-board goal resume <g>                   make it active again
+  out|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  out|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  out|   herdr-board task add <g> "<task>"
+  out|   herdr-board task done <g> <n>
+  out|   herdr-board wait <g> "<work>" "<what it waits for>"
+  out|                                                 work that waits for something other than the user
+  out|                                                 (a merge, a deploy, another task, someone else)
+  out|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  out|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  out|   herdr-board answer <g> <n> "<answer>"
+  out|   herdr-board path
+  out| 
+  out| Waiting for the user's answer or OK is a question (ask), not wait.
+  out| <g> is the goal number and <n> the item number inside it (see show).
+  out| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 0
+$ herdr-board []
+  out| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  out| 
+  out|   herdr-board show                              print the current notes with their numbers
+  out|   herdr-board goal add "<goal>"                 add a goal
+  out|   herdr-board goal hold <g> "<reason>"          put it on hold
+  out|   herdr-board goal resume <g>                   make it active again
+  out|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  out|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  out|   herdr-board task add <g> "<task>"
+  out|   herdr-board task done <g> <n>
+  out|   herdr-board wait <g> "<work>" "<what it waits for>"
+  out|                                                 work that waits for something other than the user
+  out|                                                 (a merge, a deploy, another task, someone else)
+  out|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  out|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  out|   herdr-board answer <g> <n> "<answer>"
+  out|   herdr-board path
+  out| 
+  out| Waiting for the user's answer or OK is a question (ask), not wait.
+  out| <g> is the goal number and <n> the item number inside it (see show).
+  out| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 0
+$ herdr-board [help]
+  out| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  out| 
+  out|   herdr-board show                              print the current notes with their numbers
+  out|   herdr-board goal add "<goal>"                 add a goal
+  out|   herdr-board goal hold <g> "<reason>"          put it on hold
+  out|   herdr-board goal resume <g>                   make it active again
+  out|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  out|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  out|   herdr-board task add <g> "<task>"
+  out|   herdr-board task done <g> <n>
+  out|   herdr-board wait <g> "<work>" "<what it waits for>"
+  out|                                                 work that waits for something other than the user
+  out|                                                 (a merge, a deploy, another task, someone else)
+  out|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  out|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  out|   herdr-board answer <g> <n> "<answer>"
+  out|   herdr-board path
+  out| 
+  out| Waiting for the user's answer or OK is a question (ask), not wait.
+  out| <g> is the goal number and <n> the item number inside it (see show).
+  out| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [bogus] [arg]
+  out| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  out| 
+  out|   herdr-board show                              print the current notes with their numbers
+  out|   herdr-board goal add "<goal>"                 add a goal
+  out|   herdr-board goal hold <g> "<reason>"          put it on hold
+  out|   herdr-board goal resume <g>                   make it active again
+  out|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  out|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  out|   herdr-board task add <g> "<task>"
+  out|   herdr-board task done <g> <n>
+  out|   herdr-board wait <g> "<work>" "<what it waits for>"
+  out|                                                 work that waits for something other than the user
+  out|                                                 (a merge, a deploy, another task, someone else)
+  out|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  out|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  out|   herdr-board answer <g> <n> "<answer>"
+  out|   herdr-board path
+  out| 
+  out| Waiting for the user's answer or OK is a question (ask), not wait.
+  out| <g> is the goal number and <n> the item number inside it (see show).
+  out| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [show]
+  out| (no goals)
+  exit 0
+$ herdr-board [raw]
+  exit 0
+## goals
+$ herdr-board [goal]
+  err| herdr-board: unknown: goal 
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [goal] [bogus]
+  err| herdr-board: unknown: goal bogus
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [goal] [add]
+  err| herdr-board: missing goal
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [goal] [add] [Rust で書き直す]
+  out| 1. active: Rust で書き直す
+  exit 0
+$ herdr-board [goal] [add] [second goal] [extra]
+  out| 1. active: Rust で書き直す
+  out| 2. active: second goal
+  exit 0
+$ herdr-board [goal] [add] []
+  out| 1. active: Rust で書き直す
+  out| 2. active: second goal
+  out| 3. active: 
+  exit 0
+$ herdr-board [goal] [hold] [2]
+  err| herdr-board: missing reason
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [goal] [hold] [9] [reason]
+  err| herdr-board: no goal 9 (check the numbers with show)
+  exit 1
+$ herdr-board [goal] [hold] [2] [waiting for review]
+  out| 1. active: Rust で書き直す
+  out| 2. on hold: second goal
+  out|      reason: waiting for review
+  out| 3. active: active:
+  exit 0
+$ herdr-board [goal] [hold] [2] [again]
+  out| 1. active: Rust で書き直す
+  out| 2. on hold: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out| 3. active: active:
+  exit 0
+$ herdr-board [goal] [resume]
+  err| herdr-board: no goal undefined (check the numbers with show)
+  exit 1
+$ herdr-board [goal] [resume] [2]
+  out| 1. active: Rust で書き直す
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out| 3. active: active:
+  exit 0
+$ herdr-board [goal] [resume] [abc]
+  err| herdr-board: no goal abc (check the numbers with show)
+  exit 1
+## tasks
+$ herdr-board [task]
+  err| herdr-board: unknown: task 
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [task] [bogus] [1]
+  err| herdr-board: unknown: task bogus
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [task] [add]
+  err| herdr-board: no goal undefined (check the numbers with show)
+  exit 1
+$ herdr-board [task] [add] [1]
+  err| herdr-board: missing task
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [task] [add] [9] [x]
+  err| herdr-board: no goal 9 (check the numbers with show)
+  exit 1
+$ herdr-board [task] [add] [1] [read the code]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [ ] read the code
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out| 3. active: active:
+  exit 0
+$ herdr-board [task] [add] [1] [write the code]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [ ] read the code
+  out|    task 2 [ ] write the code
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out| 3. active: active:
+  exit 0
+$ herdr-board [task] [add] [2] [日本語のタスク　全角]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [ ] read the code
+  out|    task 2 [ ] write the code
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out| 3. active: active:
+  exit 0
+$ herdr-board [task] [done] [1]
+  err| herdr-board: no task undefined (check the numbers with show)
+  exit 1
+$ herdr-board [task] [done] [1] [5]
+  err| herdr-board: no task 5 (check the numbers with show)
+  exit 1
+$ herdr-board [task] [done] [1] [2]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [ ] read the code
+  out|    task 2 [x] write the code
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out| 3. active: active:
+  exit 0
+$ herdr-board [task] [done] [ 1 ] [1.0]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out| 3. active: active:
+  exit 0
+$ herdr-board [task] [done] [1] [0]
+  err| herdr-board: no task 0 (check the numbers with show)
+  exit 1
+$ herdr-board [task] [done] [1] [-1]
+  err| herdr-board: no task -1 (check the numbers with show)
+  exit 1
+$ herdr-board [task] [done] [1] [1.5]
+  err| herdr-board: no task 1.5 (check the numbers with show)
+  exit 1
+$ herdr-board [task] [done] [0] [1]
+  err| herdr-board: no goal 0 (check the numbers with show)
+  exit 1
+$ herdr-board [task] [done] [abc] [1]
+  err| herdr-board: no goal abc (check the numbers with show)
+  exit 1
+## waiting
+$ herdr-board [wait]
+  err| herdr-board: no goal undefined (check the numbers with show)
+  exit 1
+$ herdr-board [wait] [1]
+  err| herdr-board: missing work
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [wait] [1] [deploy]
+  err| herdr-board: missing what it waits for
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [wait] [9] [deploy] [merge]
+  err| herdr-board: no goal 9 (check the numbers with show)
+  exit 1
+$ herdr-board [wait] [1] [deploy] [the PR to merge]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    waiting 1 [ ] deploy
+  out|        waiting for: the PR to merge
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out| 3. active: active:
+  exit 0
+$ herdr-board [block] [1] [old name] [something]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    waiting 1 [ ] deploy
+  out|        waiting for: the PR to merge
+  out|    waiting 2 [ ] old name
+  out|        waiting for: something
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out| 3. active: active:
+  exit 0
+$ herdr-board [wait] [2] [third] [another task]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    waiting 1 [ ] deploy
+  out|        waiting for: the PR to merge
+  out|    waiting 2 [ ] old name
+  out|        waiting for: something
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out| 3. active: active:
+  exit 0
+$ herdr-board [unwait]
+  err| herdr-board: no goal undefined (check the numbers with show)
+  exit 1
+$ herdr-board [unwait] [1]
+  err| herdr-board: no waiting item undefined (check the numbers with show)
+  exit 1
+$ herdr-board [unwait] [1] [7]
+  err| herdr-board: no waiting item 7 (check the numbers with show)
+  exit 1
+$ herdr-board [unwait] [1] [1]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    task 3 [ ] deploy
+  out|    waiting 1 [ ] old name
+  out|        waiting for: something
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out| 3. active: active:
+  exit 0
+$ herdr-board [unblock] [1] [1]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    task 3 [ ] deploy
+  out|    task 4 [ ] old name
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out| 3. active: active:
+  exit 0
+## questions
+$ herdr-board [ask]
+  err| herdr-board: missing question
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [ask] [1]
+  err| herdr-board: missing question
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [ask] [9]
+  err| herdr-board: missing question
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [ask] [9] [q]
+  err| herdr-board: no goal 9 (check the numbers with show)
+  exit 1
+$ herdr-board [ask] [1] [which one?]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    task 3 [ ] deploy
+  out|    task 4 [ ] old name
+  out|    question 1 [ ] which one?
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out| 3. active: active:
+  exit 0
+$ herdr-board [ask] [1] [with assume] [--assume] [the first]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    task 3 [ ] deploy
+  out|    task 4 [ ] old name
+  out|    question 1 [ ] which one?
+  out|    question 2 [ ] with assume
+  out|        assuming: the first
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out| 3. active: active:
+  exit 0
+$ herdr-board [ask] [1] [--blocks] [the release] [with blocks]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    task 3 [ ] deploy
+  out|    task 4 [ ] old name
+  out|    question 1 [ ] which one?
+  out|    question 2 [ ] with assume
+  out|        assuming: the first
+  out|    question 3 [ ] with blocks
+  out|        blocks: the release
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out| 3. active: active:
+  exit 0
+$ herdr-board [--assume] [a] [ask] [--blocks] [b] [2] [both]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    task 3 [ ] deploy
+  out|    task 4 [ ] old name
+  out|    question 1 [ ] which one?
+  out|    question 2 [ ] with assume
+  out|        assuming: the first
+  out|    question 3 [ ] with blocks
+  out|        blocks: the release
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out|    question 1 [ ] both
+  out|        assuming: a
+  out|        blocks: b
+  out| 3. active: active:
+  exit 0
+$ herdr-board [ask] [2] [dangling] [--assume]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    task 3 [ ] deploy
+  out|    task 4 [ ] old name
+  out|    question 1 [ ] which one?
+  out|    question 2 [ ] with assume
+  out|        assuming: the first
+  out|    question 3 [ ] with blocks
+  out|        blocks: the release
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out|    question 1 [ ] both
+  out|        assuming: a
+  out|        blocks: b
+  out|    question 2 [ ] dangling
+  out| 3. active: active:
+  exit 0
+$ herdr-board [answer]
+  err| herdr-board: no goal undefined (check the numbers with show)
+  exit 1
+$ herdr-board [answer] [1]
+  err| herdr-board: no question undefined (check the numbers with show)
+  exit 1
+$ herdr-board [answer] [1] [1]
+  err| herdr-board: missing answer
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [answer] [1] [9] [x]
+  err| herdr-board: no question 9 (check the numbers with show)
+  exit 1
+$ herdr-board [answer] [1] [1] [the second]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    task 3 [ ] deploy
+  out|    task 4 [ ] old name
+  out|    question 1 [x] which one?
+  out|        answer: the second
+  out|    question 2 [ ] with assume
+  out|        assuming: the first
+  out|    question 3 [ ] with blocks
+  out|        blocks: the release
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out|    question 1 [ ] both
+  out|        assuming: a
+  out|        blocks: b
+  out|    question 2 [ ] dangling
+  out| 3. active: active:
+  exit 0
+$ herdr-board [answer] [2] [1] [ok] [--session] [s1]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    task 3 [ ] deploy
+  out|    task 4 [ ] old name
+  out|    question 1 [x] which one?
+  out|        answer: the second
+  out|    question 2 [ ] with assume
+  out|        assuming: the first
+  out|    question 3 [ ] with blocks
+  out|        blocks: the release
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out|    question 1 [x] both
+  out|        assuming: a
+  out|        blocks: b
+  out|        answer: ok
+  out|    question 2 [ ] dangling
+  out| 3. active: active:
+  exit 0
+$ herdr-board [show]
+  out| 1. active: Rust で書き直す
+  out|    task 1 [x] read the code
+  out|    task 2 [x] write the code
+  out|    task 3 [ ] deploy
+  out|    task 4 [ ] old name
+  out|    question 1 [x] which one?
+  out|        answer: the second
+  out|    question 2 [ ] with assume
+  out|        assuming: the first
+  out|    question 3 [ ] with blocks
+  out|        blocks: the release
+  out| 2. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out|    question 1 [x] both
+  out|        assuming: a
+  out|        blocks: b
+  out|        answer: ok
+  out|    question 2 [ ] dangling
+  out| 3. active: active:
+  exit 0
+$ herdr-board [raw]
+  out| # active: Rust で書き直す
+  out| ## Tasks
+  out| - [x] read the code
+  out| - [x] write the code
+  out| - [ ] deploy
+  out| - [ ] old name
+  out| ## Questions
+  out| - [x] which one?
+  out|   - answer: the second
+  out| - [ ] with assume
+  out|   - assuming: the first
+  out| - [ ] with blocks
+  out|   - blocks: the release
+  out| 
+  out| # active: second goal
+  out| - reason: waiting for review
+  out| - reason: again
+  out| ## Tasks
+  out| - [ ] 日本語のタスク　全角
+  out| ## Waiting
+  out| - [ ] third
+  out|   - waiting for: another task
+  out| ## Questions
+  out| - [x] both
+  out|   - assuming: a
+  out|   - blocks: b
+  out|   - answer: ok
+  out| - [ ] dangling
+  out| 
+  out| # active: active:
+  exit 0
+$ herdr-board [path]
+  out| <TMP>/notes/s1.md
+  exit 0
+--- s1.md
+  | # active: Rust で書き直す
+  | ## Tasks
+  | - [x] read the code
+  | - [x] write the code
+  | - [ ] deploy
+  | - [ ] old name
+  | ## Questions
+  | - [x] which one?
+  |   - answer: the second
+  | - [ ] with assume
+  |   - assuming: the first
+  | - [ ] with blocks
+  |   - blocks: the release
+  | 
+  | # active: second goal
+  | - reason: waiting for review
+  | - reason: again
+  | ## Tasks
+  | - [ ] 日本語のタスク　全角
+  | ## Waiting
+  | - [ ] third
+  |   - waiting for: another task
+  | ## Questions
+  | - [x] both
+  |   - assuming: a
+  |   - blocks: b
+  |   - answer: ok
+  | - [ ] dangling
+  | 
+  | # active: active:
+## finishing
+$ herdr-board [goal] [done]
+  err| herdr-board: no goal undefined (check the numbers with show)
+  exit 1
+$ herdr-board [goal] [done] [1]
+  err| herdr-board: missing result
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [goal] [done] [9] [x]
+  err| herdr-board: no goal 9 (check the numbers with show)
+  exit 1
+$ herdr-board [goal] [drop] [3]
+  err| herdr-board: missing reason
+  err| 
+  err| herdr-board — write the goals, tasks, waiting work and questions shown on the board
+  err| 
+  err|   herdr-board show                              print the current notes with their numbers
+  err|   herdr-board goal add "<goal>"                 add a goal
+  err|   herdr-board goal hold <g> "<reason>"          put it on hold
+  err|   herdr-board goal resume <g>                   make it active again
+  err|   herdr-board goal done <g> "<result>"          finished (moved to the archive file)
+  err|   herdr-board goal drop <g> "<reason>"          abandoned (moved to the archive file)
+  err|   herdr-board task add <g> "<task>"
+  err|   herdr-board task done <g> <n>
+  err|   herdr-board wait <g> "<work>" "<what it waits for>"
+  err|                                                 work that waits for something other than the user
+  err|                                                 (a merge, a deploy, another task, someone else)
+  err|   herdr-board unwait <g> <n>                    the wait is over; it becomes a task
+  err|   herdr-board ask <g> "<question>" [--assume "<working assumption>"] [--blocks "<work that is waiting>"]
+  err|   herdr-board answer <g> <n> "<answer>"
+  err|   herdr-board path
+  err| 
+  err| Waiting for the user's answer or OK is a question (ask), not wait.
+  err| <g> is the goal number and <n> the item number inside it (see show).
+  err| The session comes from CLAUDE_CODE_SESSION_ID or the herdr pane; --session <id> overrides it.
+  exit 1
+$ herdr-board [goal] [done] [1] [merged]
+  out| 1. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out|    question 1 [x] both
+  out|        assuming: a
+  out|        blocks: b
+  out|        answer: ok
+  out|    question 2 [ ] dangling
+  out| 2. active: active:
+  exit 0
+$ herdr-board [goal] [drop] [2] [not needed]
+  out| 1. active: second goal
+  out|      reason: waiting for review
+  out|      reason: again
+  out|    task 1 [ ] 日本語のタスク　全角
+  out|    waiting 1 [ ] third
+  out|        waiting for: another task
+  out|    question 1 [x] both
+  out|        assuming: a
+  out|        blocks: b
+  out|        answer: ok
+  out|    question 2 [ ] dangling
+  exit 0
+$ herdr-board [goal] [drop] [1] [rest]
+  out| (no goals)
+  exit 0
+$ herdr-board [goal] [done] [1] [nothing left]
+  err| herdr-board: no goal 1 (check the numbers with show)
+  exit 1
+$ herdr-board [show]
+  out| (no goals)
+  exit 0
+--- s1.done.md
+  | # done: Rust で書き直す
+  | - <DATE> result: merged
+  | ## Tasks
+  | - [x] read the code
+  | - [x] write the code
+  | - [ ] deploy
+  | - [ ] old name
+  | ## Questions
+  | - [x] which one?
+  |   - answer: the second
+  | - [ ] with assume
+  |   - assuming: the first
+  | - [ ] with blocks
+  |   - blocks: the release
+  | 
+  | # dropped: active:
+  | - <DATE> reason: not needed
+  | 
+  | # dropped: second goal
+  | - reason: waiting for review
+  | - reason: again
+  | - <DATE> reason: rest
+  | ## Tasks
+  | - [ ] 日本語のタスク　全角
+  | ## Waiting
+  | - [ ] third
+  |   - waiting for: another task
+  | ## Questions
+  | - [x] both
+  |   - assuming: a
+  |   - blocks: b
+  |   - answer: ok
+  | - [ ] dangling
+  | 
+--- s1.md
+## other session
+$ herdr-board [--session] [s2] [goal] [add] [separate]
+  out| 1. active: separate
+  exit 0
+$ herdr-board [--session] [s2] [task] [add] [1] [one]
+  out| 1. active: separate
+  out|    task 1 [ ] one
+  exit 0
+$ herdr-board [show]
+  out| (no goals)
+  exit 0
+--- s1.done.md
+  | # done: Rust で書き直す
+  | - <DATE> result: merged
+  | ## Tasks
+  | - [x] read the code
+  | - [x] write the code
+  | - [ ] deploy
+  | - [ ] old name
+  | ## Questions
+  | - [x] which one?
+  |   - answer: the second
+  | - [ ] with assume
+  |   - assuming: the first
+  | - [ ] with blocks
+  |   - blocks: the release
+  | 
+  | # dropped: active:
+  | - <DATE> reason: not needed
+  | 
+  | # dropped: second goal
+  | - reason: waiting for review
+  | - reason: again
+  | - <DATE> reason: rest
+  | ## Tasks
+  | - [ ] 日本語のタスク　全角
+  | ## Waiting
+  | - [ ] third
+  |   - waiting for: another task
+  | ## Questions
+  | - [x] both
+  |   - assuming: a
+  |   - blocks: b
+  |   - answer: ok
+  | - [ ] dangling
+  | 
+--- s1.md
+--- s2.md
+  | # active: separate
+  | ## Tasks
+  | - [ ] one
+## hand-written file
+$ herdr-board [--session] [hand] [show]
+  out| 1. active: no state given
+  out|      a goal note
+  out|    task 1 [ ] open task
+  out|        note of the task
+  out|        tab indented note
+  out|    task 2 [x] capital x
+  out|    task 3 [ ] no checkbox
+  out|    task 4 [ ] [x]
+  out|    task 5 [x] 
+  out|    waiting 1 [ ] old section name
+  out|        waiting for: something
+  out|    question 1 [x] answered
+  out|        answer: yes
+  out|    question 2 [ ] open question
+  out| 2. on hold: held goal
+  out|      reason: later
+  out| 3. done: stray finished goal
+  out| 4. dropped: x
+  out| 5. active: active:
+  out| 6. active: unknown: looks like a state
+  out|    task 1 [ ] trailing spaces in the title  
+  exit 0
+$ herdr-board [--session] [hand] [raw]
+  out| # active: no state given
+  out| - a goal note
+  out| ## Tasks
+  out| - [ ] open task
+  out|   - note of the task
+  out|   - tab indented note
+  out| - [x] capital x
+  out| - [ ] no checkbox
+  out| - [ ] [x]
+  out| - [x] 
+  out| ## Waiting
+  out| - [ ] old section name
+  out|   - waiting for: something
+  out| ## Questions
+  out| - [x] answered
+  out|   - answer: yes
+  out| - [ ] open question
+  out| 
+  out| # on hold: held goal
+  out| - reason: later
+  out| 
+  out| # done: stray finished goal
+  out| 
+  out| # dropped: x
+  out| 
+  out| # active: active:
+  out| 
+  out| # active: unknown: looks like a state
+  out| ## Tasks
+  out| - [ ] trailing spaces in the title  
+  exit 0
+$ herdr-board [--session] [crlf] [show]
+  out| 1. active: crlf goal
+  out|      note
+  out|    task 1 [ ] task
+  out|        sub
+  exit 0
+$ herdr-board [--session] [crlf] [task] [add] [1] [added]
+  out| 1. active: crlf goal
+  out|      note
+  out|    task 1 [ ] task
+  out|        sub
+  out|    task 2 [ ] added
+  exit 0
+$ herdr-board [--session] [empty] [show]
+  out| (no goals)
+  exit 0
+$ herdr-board [--session] [empty] [raw]
+  exit 0
+$ herdr-board [--session] [hand] [task] [done] [1] [1]
+  out| 1. active: no state given
+  out|      a goal note
+  out|    task 1 [x] open task
+  out|        note of the task
+  out|        tab indented note
+  out|    task 2 [x] capital x
+  out|    task 3 [ ] no checkbox
+  out|    task 4 [ ] [x]
+  out|    task 5 [x] 
+  out|    waiting 1 [ ] old section name
+  out|        waiting for: something
+  out|    question 1 [x] answered
+  out|        answer: yes
+  out|    question 2 [ ] open question
+  out| 2. on hold: held goal
+  out|      reason: later
+  out| 3. done: stray finished goal
+  out| 4. dropped: x
+  out| 5. active: active:
+  out| 6. active: unknown: looks like a state
+  out|    task 1 [ ] trailing spaces in the title  
+  exit 0
+--- crlf.md
+  | # active: crlf goal
+  | - note
+  | ## Tasks
+  | - [ ] task
+  |   - sub
+  | - [ ] added
+--- empty.md
+--- hand.md
+  | # active: no state given
+  | - a goal note
+  | ## Tasks
+  | - [x] open task
+  |   - note of the task
+  |   - tab indented note
+  | - [x] capital x
+  | - [ ] no checkbox
+  | - [ ] [x]
+  | - [x] 
+  | ## Waiting
+  | - [ ] old section name
+  |   - waiting for: something
+  | ## Questions
+  | - [x] answered
+  |   - answer: yes
+  | - [ ] open question
+  | 
+  | # on hold: held goal
+  | - reason: later
+  | 
+  | # done: stray finished goal
+  | 
+  | # dropped: x
+  | 
+  | # active: active:
+  | 
+  | # active: unknown: looks like a state
+  | ## Tasks
+  | - [ ] trailing spaces in the title  
+--- s1.done.md
+  | # done: Rust で書き直す
+  | - <DATE> result: merged
+  | ## Tasks
+  | - [x] read the code
+  | - [x] write the code
+  | - [ ] deploy
+  | - [ ] old name
+  | ## Questions
+  | - [x] which one?
+  |   - answer: the second
+  | - [ ] with assume
+  |   - assuming: the first
+  | - [ ] with blocks
+  |   - blocks: the release
+  | 
+  | # dropped: active:
+  | - <DATE> reason: not needed
+  | 
+  | # dropped: second goal
+  | - reason: waiting for review
+  | - reason: again
+  | - <DATE> reason: rest
+  | ## Tasks
+  | - [ ] 日本語のタスク　全角
+  | ## Waiting
+  | - [ ] third
+  |   - waiting for: another task
+  | ## Questions
+  | - [x] both
+  |   - assuming: a
+  |   - blocks: b
+  |   - answer: ok
+  | - [ ] dangling
+  | 
+--- s1.md
+--- s2.md
+  | # active: separate
+  | ## Tasks
+  | - [ ] one

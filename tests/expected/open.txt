@@ -1,0 +1,10 @@
+## a pane is focused
+  herdr pane list
+  herdr plugin pane open --plugin masa.board --entrypoint popup --env BOARD_ORIGIN_PANE=w2:p3 --env BOARD_ORIGIN_TAB=w2:t3
+## no pane is focused
+  herdr pane list
+  herdr plugin pane open --plugin masa.board --entrypoint popup
+## herdr fails
+  out| herdr-board: herdr plugin pane open --plugin masa.board --entrypoint popup --env BOARD_ORIGIN_PANE=w2:p3 --env BOARD_ORIGIN_TAB=w2:t3 failed: the popup is already open
+  herdr pane list
+  herdr plugin pane open --plugin masa.board --entrypoint popup --env BOARD_ORIGIN_PANE=w2:p3 --env BOARD_ORIGIN_TAB=w2:t3

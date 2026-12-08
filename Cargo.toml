@@ -1,0 +1,15 @@
+[package]
+name = "herdr-board"
+version = "0.2.0"
+edition = "2021"
+description = "One screen for every herdr agent session, plus the command agents use to report goals, tasks and questions"
+license = "MIT"
+publish = false
+
+[dependencies]
+libc = "0.2"
+serde_json = "1"
+
+[profile.release]
+lto = true
+strip = true

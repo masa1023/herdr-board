@@ -1,9 +1,12 @@
 id = "masa.board"
 name = "Board"
-version = "0.1.0"
+version = "0.2.0"
 min_herdr_version = "0.9.1"
 description = "One screen for every agent session: status, branch, PR, ports, plus the goals, tasks and questions each agent reports"
 platforms = ["macos"]
+
+[[build]]
+command = ["sh", "build.sh"]
 
 [[panes]]
 id = "popup"
@@ -11,9 +14,9 @@ title = "board"
 placement = "popup"
 width = "95%"
 height = "95%"
-command = ["sh", "run.sh", "board.mjs"]
+command = ["sh", "run.sh", "board"]
 
 [[actions]]
 id = "open"
 title = "Open board popup"
-command = ["sh", "run.sh", "open.mjs"]
+command = ["sh", "run.sh", "open"]
